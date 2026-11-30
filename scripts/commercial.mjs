@@ -48,6 +48,29 @@ export const communityManagerScope = [
 
 const money = amount => '$' + amount.toLocaleString('es-MX') + ' MXN';
 
+const commercialCopy = {
+  'redes-sociales': [
+    'Sabemos que atender un negocio requiere tiempo y dedicación, y mantener tus redes sociales activas no siempre es una tarea sencilla.',
+    'En Matangazo te ayudamos a mantener una presencia profesional en redes sociales, creando contenido que refleje la personalidad de tu negocio, comunique lo que tienes para ofrecer y te permita mantenerte cerca de tus clientes mientras tú te concentras en tu empresa.'
+  ],
+  'identidad-de-marca': [
+    'Cada negocio tiene algo que lo hace especial. Una buena identidad de marca ayuda a transmitirlo, generar confianza y lograr que las personas te reconozcan y recuerden.',
+    'En Matangazo trabajamos contigo para construir una imagen que represente quién eres, lo que ofrece tu negocio y cómo quieres que tus clientes te perciban. Queremos que tu marca tenga una personalidad propia y una imagen profesional que la acompañe en su crecimiento.'
+  ],
+  'posicionamiento-seo': [
+    'Cuando alguien necesita un producto o servicio, uno de los primeros lugares donde lo busca es Google. Estar presente en esas búsquedas puede representar nuevas oportunidades para tu negocio.',
+    'En Matangazo te ayudamos a mejorar tu presencia en internet mediante una estrategia de posicionamiento adaptada a tu empresa, buscando que más personas puedan encontrarte, conocer lo que ofreces y ponerse en contacto contigo.'
+  ],
+  'google-ads': [
+    'Tener un buen producto o servicio no siempre es suficiente si las personas que lo necesitan todavía no conocen tu negocio.',
+    'En Matangazo te ayudamos a promocionar tu empresa mediante campañas publicitarias en Google, buscando conectar con personas interesadas en lo que ofreces. Trabajamos contigo para definir tus objetivos y orientar tu inversión publicitaria hacia nuevas oportunidades comerciales.'
+  ],
+  'automatizacion': [
+    '¿Cuánto tiempo dedica tu negocio a realizar tareas repetitivas que podrían hacerse de manera automática?',
+    'En Matangazo analizamos la forma en que trabaja tu empresa para encontrar soluciones que simplifiquen tus actividades diarias, reduzcan el trabajo manual y te permitan aprovechar mejor tus recursos. Queremos que la tecnología trabaje a favor de tu negocio, para que tú y tu equipo puedan concentrarse en lo realmente importante.'
+  ]
+};
+
 const icon = (symbol, label) => `<span class="commercial-icon" role="img" aria-label="${label}">${symbol}</span>`;
 
 const serviceVisuals = {
@@ -76,21 +99,24 @@ const serviceVisuals = {
   </div>`
 };
 
-function offerContent(offer) {
+function offerContent(offer, serviceSlug) {
   const rates = (offer.rates || []).map(rate =>
     `<div class="price-line"><span>${rate.label}</span><b>${money(rate.amount)}</b></div>`
   ).join('');
   const duration = offer.duration ? `<div class="price-note">Duración del servicio · ${offer.duration}</div>` : '';
   const installments = offer.installmentAmount ? `<div class="price-note">Pago en dos parcialidades de ${money(offer.installmentAmount)}.</div>` : '';
   const advertising = offer.advertisingExcluded ? '<div class="price-note">No incluye inversión publicitaria.</div>' : '';
-  return `<h3 class="price-name">${offer.name}</h3>${offer.demo?.() || ''}${rates}${duration}${installments}${advertising}`;
+  const copyParagraphs = commercialCopy[serviceSlug]?.map(paragraph => `<p>${paragraph}</p>`).join('') || '';
+  const copy = copyParagraphs ? `<div class="commercial-copy">${copyParagraphs}</div>` : '';
+  const quote = offer.quote ? '<div class="quote-label">Cotización personalizada</div>' : '';
+  return `<h3 class="price-name">${offer.name}</h3>${offer.demo?.() || ''}${copy}${quote}${rates}${duration}${installments}${advertising}`;
 }
 
 export function pricingSection(service, href) {
   const offers = commercialTerms[service.slug];
   const visual = serviceVisuals[service.slug];
   const cards = offers.map(offer => {
-    const details = `${offerContent(offer)}<a class="button" href="${href}">Solicitar cotización</a>`;
+    const details = `${offerContent(offer, service.slug)}<a class="button" href="${href}">Solicitar cotización</a>`;
     const content = visual ? `<div class="price-card-copy">${details}</div>${visual()}` : details;
     return `<article class="price-card${visual ? ' price-card-illustrated' : ''}"${offer.id ? ` id="${offer.id}"` : ''}>${content}</article>`;
   }).join('');
