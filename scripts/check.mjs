@@ -7,7 +7,7 @@ const homepage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const generatedBasePath = homepage.match(/<meta name="site-base-path" content="([^"]*)">/)?.[1] || '';
 const basePath = (process.env.BASE_PATH ?? generatedBasePath).replace(/\/+$/, '');
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);
-const pages=walk(root).filter(file=>file.endsWith('.html'));
+const pages=walk(root).filter(file=>file.endsWith('.html') && path.basename(file)!=='google172e398b3b0afe2c.html');
 assert.equal(pages.length,8,'Deben existir la portada y siete páginas de servicios.');
 const production = process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH === 'main';
 const officialOrigin = 'https://matangazo.com.mx';
