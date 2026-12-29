@@ -158,7 +158,7 @@ function webPricing(plans) {
           <li>Información de tu negocio, ubicación y horarios</li>
           <li>Contacto por WhatsApp y correo electrónico</li>
           <li>Mantenimiento incluido</li>
-          <li>${plan.updates === 1 ? '1 cambio menor' : `${plan.updates} cambios menores`} de contenido al mes</li>
+          <li>${plan.updates} ${plan.updates === 1 ? 'cambio' : 'cambios'} de imágenes o información de contenido al mes</li>
         </ul>
         <div class="web-plan-rates">
           ${plan.rates.map(rate => `<div><span>${rate.label}</span><b>${money(rate.amount)}</b></div>`).join('')}
@@ -175,11 +175,9 @@ function webPricing(plans) {
       ${plans.map(plan => `<a href="#plan-${plan.visual}">${plan.name}</a>`).join('')}
     </nav>
     <div class="web-plans">${cards}</div>
-    <p class="plan-note"><strong>¿Qué es un cambio menor?</strong> Actualizar fotos, textos o datos en secciones existentes sin modificar la estructura de la página.</p>
   </div></section>
-  <section class="section"><div class="wrap">
+  <section class="section presence-demo-section"><div class="wrap">
     <h2 class="section-title">Así se ve una Presencia Web</h2>
-    <p>Explora la portada, los servicios y la ubicación de Taller El Moreno.</p>
     ${presenceDemo()}
   </div></section>`.replace(/^[ \t]+$/gm, '');
 }

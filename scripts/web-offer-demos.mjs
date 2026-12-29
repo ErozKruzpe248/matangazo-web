@@ -16,9 +16,12 @@ export function presenceDemo() {
   return windowDemo('workshop-demo', 'Taller El Moreno: de la portada a los servicios y al mapa de ubicación', `
     <div class="offer-scroll">
       <section class="offer-panel offer-landing">
-        <div class="offer-site-header"><img src="${assets}moreno-logo.webp" alt="" loading="lazy"></div>
+        <div class="offer-site-header workshop-site-header">
+          <img src="${assets}moreno-logo.webp" alt="" width="164" height="58" loading="lazy">
+          <div class="workshop-site-nav"><span>Inicio</span><span>Servicios</span><span>Ubicación</span></div>
+        </div>
         <div class="offer-photo-banner">
-          <img src="${assets}moreno-taller.webp" alt="" loading="lazy">
+          <img src="${assets}moreno-taller.webp" alt="" width="420" height="420" loading="lazy">
           <div><strong>Taller El Moreno</strong><span>Mecánica y mantenimiento en Monterrey</span></div>
         </div>
       </section>
