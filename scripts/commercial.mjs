@@ -149,7 +149,7 @@ function webPricing(plans) {
         ${plan.recommended ? '<span class="plan-label">Recomendado</span>' : ''}
         <p>${plan.description}</p>
       </div>
-      <img class="web-plan-image" src="/assets/plan-${plan.visual}.jpg" width="720" height="660" loading="lazy" decoding="async" alt="${plan.imageAlt}">
+      <img class="web-plan-image" src="/assets/plan-${plan.visual}.jpg?v=1" width="720" height="660" loading="lazy" decoding="async" alt="${plan.imageAlt}">
       <div class="web-plan-body">
         <ul class="web-plan-features">
           <li><strong>${plan.scope}</strong></li>

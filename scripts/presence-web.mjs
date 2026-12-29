@@ -17,7 +17,7 @@ export function presenceWeb(service, breadcrumbs) {
           <a class="button" href="#precios">Comparar planes</a>
         </div>
         <figure class="plan-overview">
-          <img src="/assets/planes-comparativa.jpg" width="1050" height="320" fetchpriority="high" decoding="async" alt="Ejemplos de un sitio con un servicio destacado, un catálogo de servicios y un formulario de cotización">
+          <img src="/assets/planes-comparativa.jpg?v=1" width="1050" height="320" fetchpriority="high" decoding="async" alt="Ejemplos de un sitio con un servicio destacado, un catálogo de servicios y un formulario de cotización">
           <figcaption><span>Básico</span><span>Esencial</span><span>Profesional</span></figcaption>
         </figure>
       </div>
