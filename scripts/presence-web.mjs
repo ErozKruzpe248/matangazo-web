@@ -41,7 +41,7 @@ export function presenceWeb(service, breadcrumbs) {
       <p class="presence-lead">${service.scopeIntro}</p>
       <article class="presence-panel presence-includes">
         <h3>Qué incluye</h3>
-        <ul>${scope}<li><a class="presence-orders-link" href="#pedidos-web">Solo en Pedidos Web</a> · Menú y pedidos conectados a WhatsApp.</li></ul>
+        <ul>${scope}<li><a class="presence-orders-link" href="#precios">Compara los planes</a> para elegir cuántos servicios e imágenes mostrar.</li><li><a class="presence-orders-link" href="#pedidos-web">Solo en Pedidos Web</a> · Menú y pedidos conectados a WhatsApp.</li></ul>
       </article>
     </div>
   </section>`;

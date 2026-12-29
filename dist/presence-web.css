@@ -89,6 +89,18 @@
 }
 .presence-orders-link:focus-visible { outline-color: white; }
 
+.web-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.web-plans .price-card { gap: 10px; border-radius: 14px; }
+.web-plans .price-name, .web-plans p { margin: 0; }
+.web-plans ul { padding-inline-start: 20px; flex: 1; }
+.web-plans .plan-recommended { border: 2px solid var(--blue); }
+.web-plans .plan-label { color: var(--blue); font-size: 13px; font-weight: 800; }
+.plan-note { margin: 20px 0 28px; }
+#pedidos-web { scroll-margin-top: 88px; }
+@media (max-width: 900px) {
+  .web-plans { grid-template-columns: minmax(0, 1fr); }
+}
+
 .price-grid[data-price-service="diseno-web"] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }

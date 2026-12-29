@@ -31,7 +31,6 @@ const services = [
    scope: [
      'Diseño con tu logotipo, colores e identidad visual.',
      'Portada con un mensaje destacado y presentación breve de tu negocio.',
-     'Hasta 6 servicios o categorías, con fotos, descripciones y precios informativos.',
      'Botón de WhatsApp, ubicación en Google Maps y enlaces a redes sociales.',
      'Información de sucursales, horarios y datos de contacto.',
      'Contador de visitas.',

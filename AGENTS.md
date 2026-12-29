@@ -14,7 +14,7 @@ Regla del usuario: conservar los tonos originales de rojo y azul. No sustituirlo
 
 Los precios de `scripts/commercial.mjs` están congelados hasta recibir autorización expresa del usuario para modificarlos.
 
-- Presencia Web tiene implementación de $3,500 MXN y mensualidad de $250 MXN.
+- Presencia Web ofrece los planes Básico ($3,000 MXN de implementación y $200 MXN al mes), Esencial ($3,500 MXN y $250 MXN al mes) y Profesional ($5,000 MXN y $450 MXN al mes).
 - Pedidos Web tiene implementación de $4,500 MXN y mensualidad de $450 MXN.
 - Páginas personalizadas, SEO, Google Ads y automatización muestran «Solicitar cotización», sin precios fijos ni rangos.
 - Community Manager cuesta $26,000 MXN en total por tres meses, en dos parcialidades de $13,000 MXN. No incluye inversión publicitaria.

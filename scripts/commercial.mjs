@@ -1,14 +1,25 @@
 import { presenceDemo, ordersDemo } from './web-offer-demos.mjs';
 
+const webRates = (implementation, monthly) => [
+  {label: 'Implementación', amount: implementation},
+  {label: 'Mensualidad', amount: monthly}
+];
+
 export const commercialTerms = {
   'diseno-web': [
     {
-      name: 'Presencia Web',
-      demo: presenceDemo,
-      rates: [
-        {label: 'Implementación', amount: 3500},
-        {label: 'Mensualidad', amount: 250}
-      ]
+      name: 'Plan Básico', description: 'Una página profesional para tu servicio principal.',
+      scope: 'Un servicio principal destacado', images: 5, updates: 1, rates: webRates(3000, 200)
+    },
+    {
+      name: 'Plan Esencial', description: 'Presenta varios servicios de forma clara y organizada.',
+      scope: 'Hasta 6 servicios o categorías', images: 15, updates: 2, recommended: true,
+      rates: webRates(3500, 250)
+    },
+    {
+      name: 'Plan Profesional', description: 'Recibe la información que necesitas para preparar una cotización.',
+      scope: 'Hasta 6 servicios o categorías', images: 25, updates: 3, rates: webRates(5000, 450),
+      form: 'Formulario personalizado para solicitar cotización'
     },
     {
       name: 'Pedidos Web',
@@ -114,6 +125,7 @@ function offerContent(offer, serviceSlug) {
 
 export function pricingSection(service, href) {
   const offers = commercialTerms[service.slug];
+  if (service.slug === 'diseno-web') return webPricing(offers, href);
   const visual = serviceVisuals[service.slug];
   const cards = offers.map(offer => {
     const details = `${offerContent(offer, service.slug)}<a class="button" href="${href}">Solicitar cotización</a>`;
@@ -121,4 +133,40 @@ export function pricingSection(service, href) {
     return `<article class="price-card${visual ? ' price-card-illustrated' : ''}"${offer.id ? ` id="${offer.id}"` : ''}>${content}</article>`;
   }).join('');
   return `<section class="section" id="precios"><div class="wrap"><h2 class="section-title">${offers.every(offer => offer.quote) ? 'Solicita una cotización.' : 'Servicios e inversión.'}</h2><div class="price-grid" data-price-service="${service.slug}">${cards}</div></div></section>`;
+}
+
+function webPricing(offers, href) {
+  const plans = offers.filter(offer => !offer.id);
+  const orders = offers.find(offer => offer.id === 'pedidos-web');
+  const cards = plans.map(plan => {
+    const message = encodeURIComponent(`Hola, Matangazo. Me interesa el ${plan.name} de Presencia Web.`);
+    return `<article class="price-card${plan.recommended ? ' plan-recommended' : ''}">
+      ${plan.recommended ? '<p class="plan-label">Recomendado para varios servicios</p>' : ''}
+      <h3 class="price-name">${plan.name}</h3>
+      <p>${plan.description}</p>
+      <ul>
+        <li>${plan.scope}</li>
+        <li>Galería de hasta ${plan.images} imágenes</li>
+        ${plan.form ? `<li>${plan.form}</li>` : ''}
+        <li>${plan.updates === 1 ? '1 cambio menor' : `${plan.updates} cambios menores`} de contenido al mes</li>
+      </ul>
+      ${plan.rates.map(rate => `<div class="price-line"><span>${rate.label}</span><b>${money(rate.amount)}</b></div>`).join('')}
+      <a class="button" href="https://wa.me/528115963472?text=${message}">Consultar ${plan.name}</a>
+    </article>`;
+  }).join('');
+  return `<section class="section" id="precios"><div class="wrap">
+    <h2 class="section-title">Planes de Presencia Web</h2>
+    <p>Todos los planes incluyen información del negocio, ubicación, horarios, contacto por WhatsApp y correo electrónico, y mantenimiento.</p>
+    <div class="price-grid web-plans">${cards}</div>
+    <p class="plan-note"><strong>¿Qué es un cambio menor?</strong> Actualizar fotos, textos o datos en secciones existentes sin modificar la estructura de la página.</p>
+    ${presenceDemo()}
+  </div></section>
+  <section class="section" id="pedidos-web"><div class="wrap">
+    <h2 class="section-title">Recibe pedidos por WhatsApp</h2>
+    <p>Tus clientes pueden consultar el menú, armar su carrito y enviar el pedido a tu negocio por WhatsApp.</p>
+    <div class="price-grid"><article class="price-card">
+      ${offerContent(orders, 'diseno-web')}
+      <a class="button" href="${href}">Solicitar cotización de Pedidos Web</a>
+    </article></div>
+  </div></section>`.replace(/^[ \t]+$/gm, '');
 }

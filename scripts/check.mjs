@@ -16,16 +16,14 @@ let references=0;
 const expectedAmounts = {
   'index.html': [],
   'servicios/desarrollo-web-a-medida/index.html': [],
-  'servicios/diseno-web/index.html': [3500, 250, 4500, 450],
+  'servicios/diseno-web/index.html': [3000, 200, 3500, 250, 5000, 450, 4500, 450],
   'servicios/redes-sociales/index.html': [26000, 13000],
   'servicios/identidad-de-marca/index.html': [6000],
   'servicios/posicionamiento-seo/index.html': [],
   'servicios/google-ads/index.html': [],
   'servicios/automatizacion/index.html': []
 };
-assert.equal(commercialTerms['diseno-web'].length, 2, 'Presencia Web solo ofrece Presencia Web y Pedidos Web.');
-assert.deepEqual(commercialTerms['diseno-web'][0].rates, [{label:'Implementación',amount:3500},{label:'Mensualidad',amount:250}]);
-assert.deepEqual(commercialTerms['diseno-web'][1].rates, [{label:'Implementación',amount:4500},{label:'Mensualidad',amount:450}]);
+assert.deepEqual(commercialTerms['diseno-web'].map(offer => offer.name), ['Plan Básico', 'Plan Esencial', 'Plan Profesional', 'Pedidos Web']);
 const communityManager = commercialTerms['redes-sociales'][0];
 assert.equal(communityManager.duration, 'Tres meses');
 assert.equal(communityManager.installmentAmount, 13000);
