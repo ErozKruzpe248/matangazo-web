@@ -8,7 +8,7 @@ const generatedBasePath = homepage.match(/<meta name="site-base-path" content="(
 const basePath = (process.env.BASE_PATH ?? generatedBasePath).replace(/\/+$/, '');
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);
 const pages=walk(root).filter(file=>file.endsWith('.html') && path.basename(file)!=='google172e398b3b0afe2c.html');
-assert.equal(pages.length,8,'Deben existir la portada y siete páginas de servicios.');
+assert.equal(pages.length,9,'Deben existir la portada y ocho páginas de servicios.');
 const production = process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH === 'main';
 const officialOrigin = 'https://matangazo.com.mx';
 const canonicalUrls = [];
@@ -16,14 +16,16 @@ let references=0;
 const expectedAmounts = {
   'index.html': [],
   'servicios/desarrollo-web-a-medida/index.html': [],
-  'servicios/diseno-web/index.html': [3000, 200, 3500, 250, 5000, 450, 4500, 450],
+  'servicios/diseno-web/index.html': [3000, 200, 3500, 250, 5000, 450],
+  'servicios/pedidos-web/index.html': [4500, 450],
   'servicios/redes-sociales/index.html': [26000, 13000],
   'servicios/identidad-de-marca/index.html': [6000],
   'servicios/posicionamiento-seo/index.html': [],
   'servicios/google-ads/index.html': [],
   'servicios/automatizacion/index.html': []
 };
-assert.deepEqual(commercialTerms['diseno-web'].map(offer => offer.name), ['Plan Básico', 'Plan Esencial', 'Plan Profesional', 'Pedidos Web']);
+assert.deepEqual(commercialTerms['diseno-web'].map(offer => offer.name), ['Plan Básico', 'Plan Esencial', 'Plan Profesional']);
+assert.deepEqual(commercialTerms['pedidos-web'].map(offer => offer.name), ['Pedidos Web']);
 const communityManager = commercialTerms['redes-sociales'][0];
 assert.equal(communityManager.duration, 'Tres meses');
 assert.equal(communityManager.installmentAmount, 13000);

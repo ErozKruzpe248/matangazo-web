@@ -21,6 +21,7 @@ http.createServer((req,res)=>{
   if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
   if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
   if(!fs.existsSync(file)){res.writeHead(404);res.end('Página no encontrada');return;}
-  res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});
+  const extension = path.extname(file);
+  res.writeHead(200,{'Content-Type':extension === '.jpg' ? 'image/jpeg' : types[extension]||'application/octet-stream'});
   fs.createReadStream(file).pipe(res);
 }).listen(4173,'127.0.0.1',()=>console.log('Local: http://127.0.0.1:4173'+basePath+'/'));

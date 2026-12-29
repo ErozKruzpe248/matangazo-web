@@ -8,19 +8,24 @@ const webRates = (implementation, monthly) => [
 export const commercialTerms = {
   'diseno-web': [
     {
-      name: 'Plan Básico', description: 'Una página profesional para tu servicio principal.',
+      name: 'Plan Básico', visual: 'basico', imageAlt: 'Página de un taller que destaca su servicio principal en computadora y celular',
+      description: 'Una página profesional para tu servicio principal.',
       scope: 'Un servicio principal destacado', images: 5, updates: 1, rates: webRates(3000, 200)
     },
     {
-      name: 'Plan Esencial', description: 'Presenta varios servicios de forma clara y organizada.',
+      name: 'Plan Esencial', visual: 'esencial', imageAlt: 'Página con un catálogo de servicios organizado en seis categorías',
+      description: 'Presenta varios servicios de forma clara y organizada.',
       scope: 'Hasta 6 servicios o categorías', images: 15, updates: 2, recommended: true,
       rates: webRates(3500, 250)
     },
     {
-      name: 'Plan Profesional', description: 'Recibe la información que necesitas para preparar una cotización.',
+      name: 'Plan Profesional', visual: 'profesional', imageAlt: 'Formulario de cotización con campos de servicio, especificaciones y comentarios',
+      description: 'Recibe la información que necesitas para preparar una cotización.',
       scope: 'Hasta 6 servicios o categorías', images: 25, updates: 3, rates: webRates(5000, 450),
       form: 'Formulario personalizado para solicitar cotización'
-    },
+    }
+  ],
+  'pedidos-web': [
     {
       name: 'Pedidos Web',
       id: 'pedidos-web',
@@ -125,7 +130,7 @@ function offerContent(offer, serviceSlug) {
 
 export function pricingSection(service, href) {
   const offers = commercialTerms[service.slug];
-  if (service.slug === 'diseno-web') return webPricing(offers, href);
+  if (service.slug === 'diseno-web') return webPricing(offers);
   const visual = serviceVisuals[service.slug];
   const cards = offers.map(offer => {
     const details = `${offerContent(offer, service.slug)}<a class="button" href="${href}">Solicitar cotización</a>`;
@@ -135,38 +140,46 @@ export function pricingSection(service, href) {
   return `<section class="section" id="precios"><div class="wrap"><h2 class="section-title">${offers.every(offer => offer.quote) ? 'Solicita una cotización.' : 'Servicios e inversión.'}</h2><div class="price-grid" data-price-service="${service.slug}">${cards}</div></div></section>`;
 }
 
-function webPricing(offers, href) {
-  const plans = offers.filter(offer => !offer.id);
-  const orders = offers.find(offer => offer.id === 'pedidos-web');
+function webPricing(plans) {
   const cards = plans.map(plan => {
     const message = encodeURIComponent(`Hola, Matangazo. Me interesa el ${plan.name} de Presencia Web.`);
-    return `<article class="price-card${plan.recommended ? ' plan-recommended' : ''}">
-      ${plan.recommended ? '<p class="plan-label">Recomendado para varios servicios</p>' : ''}
-      <h3 class="price-name">${plan.name}</h3>
-      <p>${plan.description}</p>
-      <ul>
-        <li>${plan.scope}</li>
-        <li>Galería de hasta ${plan.images} imágenes</li>
-        ${plan.form ? `<li>${plan.form}</li>` : ''}
-        <li>${plan.updates === 1 ? '1 cambio menor' : `${plan.updates} cambios menores`} de contenido al mes</li>
-      </ul>
-      ${plan.rates.map(rate => `<div class="price-line"><span>${rate.label}</span><b>${money(rate.amount)}</b></div>`).join('')}
-      <a class="button" href="https://wa.me/528115963472?text=${message}">Consultar ${plan.name}</a>
+    return `<article id="plan-${plan.visual}" class="web-plan${plan.recommended ? ' plan-recommended' : ''}">
+      <div class="web-plan-heading">
+        <h3>${plan.name}</h3>
+        ${plan.recommended ? '<span class="plan-label">Recomendado</span>' : ''}
+        <p>${plan.description}</p>
+      </div>
+      <img class="web-plan-image" src="/assets/plan-${plan.visual}.jpg" width="720" height="660" loading="lazy" decoding="async" alt="${plan.imageAlt}">
+      <div class="web-plan-body">
+        <ul class="web-plan-features">
+          <li><strong>${plan.scope}</strong></li>
+          ${plan.form ? `<li><strong>${plan.form}</strong></li>` : ''}
+          <li>Galería de hasta ${plan.images} imágenes</li>
+          <li>Información de tu negocio, ubicación y horarios</li>
+          <li>Contacto por WhatsApp y correo electrónico</li>
+          <li>Mantenimiento incluido</li>
+          <li>${plan.updates === 1 ? '1 cambio menor' : `${plan.updates} cambios menores`} de contenido al mes</li>
+        </ul>
+        <div class="web-plan-rates">
+          ${plan.rates.map(rate => `<div><span>${rate.label}</span><b>${money(rate.amount)}</b></div>`).join('')}
+        </div>
+        <a class="button" href="https://wa.me/528115963472?text=${message}">Consultar ${plan.name}</a>
+      </div>
     </article>`;
   }).join('');
-  return `<section class="section" id="precios"><div class="wrap">
-    <h2 class="section-title">Planes de Presencia Web</h2>
-    <p>Todos los planes incluyen información del negocio, ubicación, horarios, contacto por WhatsApp y correo electrónico, y mantenimiento.</p>
-    <div class="price-grid web-plans">${cards}</div>
+  return `<section class="section web-plan-section" id="precios"><div class="wrap">
+    <p class="eyebrow">Planes de Presencia Web</p>
+    <h2 class="section-title">Elige el plan <span class="blue-text">para tu negocio.</span></h2>
+    <p>Compara qué puedes mostrar, cómo te contactan tus clientes y cuántas actualizaciones puedes hacer al mes.</p>
+    <nav class="web-plan-jump" aria-label="Ir a un plan">
+      ${plans.map(plan => `<a href="#plan-${plan.visual}">${plan.name}</a>`).join('')}
+    </nav>
+    <div class="web-plans">${cards}</div>
     <p class="plan-note"><strong>¿Qué es un cambio menor?</strong> Actualizar fotos, textos o datos en secciones existentes sin modificar la estructura de la página.</p>
-    ${presenceDemo()}
   </div></section>
-  <section class="section" id="pedidos-web"><div class="wrap">
-    <h2 class="section-title">Recibe pedidos por WhatsApp</h2>
-    <p>Tus clientes pueden consultar el menú, armar su carrito y enviar el pedido a tu negocio por WhatsApp.</p>
-    <div class="price-grid"><article class="price-card">
-      ${offerContent(orders, 'diseno-web')}
-      <a class="button" href="${href}">Solicitar cotización de Pedidos Web</a>
-    </article></div>
+  <section class="section"><div class="wrap">
+    <h2 class="section-title">Así se ve una Presencia Web</h2>
+    <p>Explora la portada, los servicios y la ubicación de Taller El Moreno.</p>
+    ${presenceDemo()}
   </div></section>`.replace(/^[ \t]+$/gm, '');
 }

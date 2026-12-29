@@ -1,5 +1,3 @@
-import { webPreview } from './motion.mjs';
-
 export function presenceWeb(service, breadcrumbs) {
   const benefits = service.benefits.map(([title, description]) => `
     <article class="presence-benefit">
@@ -16,14 +14,11 @@ export function presenceWeb(service, breadcrumbs) {
         <div class="presence-copy">
           <h1>Todo tu negocio <em>en un solo enlace.</em></h1>
           <p>Presencia Web reúne lo que ofreces, dónde encontrarte y cómo contactarte en una página profesional con tu logo y tus colores.</p>
-          <a class="button" href="#alcance">Ver qué incluye</a>
+          <a class="button" href="#precios">Comparar planes</a>
         </div>
-        <figure class="presence-example" aria-label="Presencia Web en computadora y celular">
-          <div class="presence-stage">
-            <div class="presence-devices motion-canvas" data-motion aria-hidden="true">
-              ${webPreview()}
-            </div>
-          </div>
+        <figure class="plan-overview">
+          <img src="/assets/planes-comparativa.jpg" width="1050" height="320" fetchpriority="high" decoding="async" alt="Ejemplos de un sitio con un servicio destacado, un catálogo de servicios y un formulario de cotización">
+          <figcaption><span>Básico</span><span>Esencial</span><span>Profesional</span></figcaption>
         </figure>
       </div>
     </div>
@@ -41,7 +36,7 @@ export function presenceWeb(service, breadcrumbs) {
       <p class="presence-lead">${service.scopeIntro}</p>
       <article class="presence-panel presence-includes">
         <h3>Qué incluye</h3>
-        <ul>${scope}<li><a class="presence-orders-link" href="#precios">Compara los planes</a> para elegir cuántos servicios e imágenes mostrar.</li><li><a class="presence-orders-link" href="#pedidos-web">Solo en Pedidos Web</a> · Menú y pedidos conectados a WhatsApp.</li></ul>
+        <ul>${scope}<li><a class="presence-orders-link" href="#precios">Compara los planes</a> para elegir cuántos servicios e imágenes mostrar.</li></ul>
       </article>
     </div>
   </section>`;
