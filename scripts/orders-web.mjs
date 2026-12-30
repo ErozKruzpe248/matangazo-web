@@ -28,7 +28,11 @@ export function ordersWebCard() {
             <span>Chicharrón rojo <b>× 1</b></span>
           </div>
         </div>
-        <span class="orders-card-send">Enviar pedido por WhatsApp</span>
+        <span class="orders-card-send">Enviar pedido por WhatsApp<svg class="orders-card-pointer" viewBox="0 0 24 28" width="22" height="26"><path d="M3 2v21l6-5 4 8 4-2-4-8 8-1z" fill="white" stroke="#282e64" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <div class="orders-card-chat">
+          <div class="orders-chat-header">WhatsApp <strong>Gorditacos</strong></div>
+          <div class="orders-chat-message">¡Hola! Quiero hacer este pedido:<br>1 de deshebrada<br>1 de chicharrón rojo <span>✓✓</span></div>
+        </div>
       </div>
     </div>
     <span class="text-link">Conocer Pedidos Web</span>
