@@ -1,5 +1,5 @@
 .home-page .development-card {
-  grid-column: 1 / -1;
+  min-width: 0;
   background: linear-gradient(130deg, var(--blue-wash), var(--white) 56%, var(--red-wash));
   border: 1px solid var(--line);
 }
@@ -7,17 +7,6 @@
 .development-card .service-num { line-height: 1.4; }
 .development-card h3 { max-width: 28ch; }
 .development-card .development-visual { margin: 20px 0; }
-
-@media (min-width: 801px) {
-  .home-page .development-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    column-gap: clamp(28px, 6vw, 80px);
-    align-content: center;
-  }
-  .development-card > :not(.development-visual) { grid-column: 1; }
-  .development-card .development-visual { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0; }
-}
 
 .development-hero {
   background: linear-gradient(135deg, var(--blue-wash), var(--white) 65%, var(--red-wash));
