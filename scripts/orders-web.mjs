@@ -14,10 +14,23 @@ const photo = (priority = '') => `<img src="/assets/demos/tacos.webp" width="310
 
 export function ordersWebCard() {
   return `<a class="service-main service-showcase orders-web-card" href="/servicios/pedidos-web/">
-    <div class="service-top"><span class="service-num">Pedidos Web</span></div>
+    <div class="service-top"><span class="service-num">Pedidos Web</span><span class="service-icon" aria-hidden="true">↗</span></div>
     <h3>Del menú al pedido por WhatsApp.</h3>
     <p>Tus clientes eligen productos, revisan su carrito y te envían el pedido.</p>
-    <div class="orders-card-photo">${photo()}</div>
+    <div class="service-preview orders-card-preview" aria-hidden="true">
+      <div class="orders-card-screen">
+        <div class="orders-card-bar"><strong>Gorditacos</strong><span>Carrito · 2</span></div>
+        <div class="orders-card-menu">
+          ${photo()}
+          <div class="orders-card-items">
+            <strong>Menú</strong>
+            <span>Deshebrada <b>× 1</b></span>
+            <span>Chicharrón rojo <b>× 1</b></span>
+          </div>
+        </div>
+        <span class="orders-card-send">Enviar pedido por WhatsApp</span>
+      </div>
+    </div>
     <span class="text-link">Conocer Pedidos Web</span>
   </a>`;
 }
