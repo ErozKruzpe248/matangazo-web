@@ -34,10 +34,16 @@ export function presenceWeb(service, breadcrumbs, plans) {
     <div class="wrap">
       <h2 class="section-title">Alcance de Presencia Web</h2>
       <p class="presence-lead">${service.scopeIntro}</p>
-      <article class="presence-panel presence-includes">
-        <h3>Qué incluye</h3>
-        <ul>${scope}<li><a class="presence-orders-link" href="#precios">Compara los planes</a> para elegir cuántos servicios e imágenes mostrar.</li></ul>
-      </article>
+      <div class="presence-scope-grid">
+        <figure class="presence-scope-art">
+          <img src="/assets/presencia-web-alcance.jpg?v=1" width="880" height="880" loading="lazy" decoding="async" alt="Ilustración de una página de negocio acompañada de tarjetas de ubicación y contacto">
+        </figure>
+        <article class="presence-includes">
+          <h3>Qué incluye</h3>
+          <ul>${scope}</ul>
+          <a class="button" href="#precios">Comparar planes</a>
+        </article>
+      </div>
     </div>
   </section>`;
 }

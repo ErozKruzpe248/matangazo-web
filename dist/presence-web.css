@@ -63,31 +63,39 @@
 }
 .presence-benefit:nth-child(2) { border-color: var(--red); }
 .presence-benefit:nth-child(3) { border-color: var(--accent); }
-.presence-benefit h3, .presence-panel h3 { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.2; }
+.presence-benefit h3, .presence-includes h3 { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.2; }
 .presence-benefit p { margin: 12px 0 0; color: var(--muted); }
 .presence-details { background: var(--blue-wash); }
-.presence-panel { margin-top: 32px; padding: clamp(20px, 3.7vw, 46px); border-radius: 12px; }
-.presence-includes { background: var(--blue); color: white; }
-.presence-panel ul { padding-inline-start: 1.1em; margin: 20px 0 0; }
-.presence-panel li { padding-block: 10px; }
-.presence-panel li + li { border-top: 1px solid var(--line); }
-.presence-includes li + li { border-color: rgb(255 255 255 / 26%); }
+.presence-scope-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: stretch;
+  overflow: hidden;
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 38px rgb(40 46 100 / .1);
+}
+.presence-scope-art { position: relative; min-height: 360px; margin: 0; background: var(--blue); }
+.presence-scope-art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.presence-includes { align-self: center; padding: clamp(20px, 3.6vw, 46px); color: var(--navy); }
+.presence-includes ul { margin: 16px 0 20px; padding: 0; list-style: none; }
+.presence-includes li { position: relative; padding: 10px 0 10px 24px; font-size: 1rem; }
+.presence-includes li + li { border-top: 1px solid var(--line); }
+.presence-includes li::before { content: ''; position: absolute; left: 2px; top: 16px; width: 9px; height: 5px; border: solid var(--blue); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.presence-includes .button { min-height: 44px; }
 @media (max-width: 800px) {
   .presence-opening { grid-template-columns: minmax(0, 1fr); }
   .presence-stage { aspect-ratio: 1.55; }
   .presence-devices .demo-screen { height: clamp(158px, 42vw, 310px); }
+  .presence-scope-grid { grid-template-columns: minmax(0, 1fr); }
+  .presence-scope-art { min-height: 0; aspect-ratio: 1; max-height: 470px; }
 }
 @media (max-width: 580px) {
   .presence-benefit-grid { grid-template-columns: 1fr; }
 }
 
-.presence-orders-link {
-  color: inherit;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.presence-orders-link:focus-visible { outline-color: white; }
 
 .web-plan-section { background: linear-gradient(150deg, var(--blue-wash), white 72%); }
 .presence-main-hero { padding-bottom: clamp(28px, 4.2vw, 64px); }
