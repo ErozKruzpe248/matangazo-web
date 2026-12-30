@@ -17,9 +17,9 @@ export function ordersWebCard() {
     <div class="service-top"><span class="service-num">Pedidos Web</span><span class="service-icon" aria-hidden="true">↗</span></div>
     <h3>Del menú al pedido por WhatsApp.</h3>
     <p>Tus clientes eligen productos, revisan su carrito y te envían el pedido.</p>
-    <div class="service-preview orders-card-preview" aria-hidden="true">
+    <div class="service-preview orders-card-preview motion-canvas" data-motion aria-hidden="true">
       <div class="orders-card-screen">
-        <div class="orders-card-bar"><strong>Gorditacos</strong><span>Carrito · 2</span></div>
+        <div class="orders-card-bar"><strong>Gorditacos</strong><span class="orders-card-count">Carrito · <b>2</b><i>0</i><i>1</i></span></div>
         <div class="orders-card-menu">
           ${photo()}
           <div class="orders-card-items">

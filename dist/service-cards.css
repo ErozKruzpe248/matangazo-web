@@ -117,3 +117,22 @@
 .orders-card-items span { display: flex; justify-content: space-between; gap: 5px; padding-block: 4px; border-bottom: 1px solid var(--line); }
 .orders-card-items b { white-space: nowrap; }
 .orders-card-send { padding: 7px; border-radius: 6px; background: #16643b; color: #fff; text-align: center; font-size: 12px; font-weight: 800; }
+.orders-card-count { display: grid; grid-template-columns: auto 1ch; column-gap: 3px; }
+.orders-card-count > :is(b, i) { grid-area: 1 / 2; text-align: center; font-style: normal; font-weight: inherit; }
+.orders-card-count i { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .orders-card-preview.motion-active .orders-card-count i:nth-of-type(1) { animation: orders-count-stage 1.1s steps(1, end) forwards; }
+  .orders-card-preview.motion-active .orders-card-count i:nth-of-type(2) { animation: orders-count-stage .9s 1.1s steps(1, end) forwards; }
+  .orders-card-preview.motion-active .orders-card-count b { animation: orders-appear .25s 2s both; }
+  .orders-card-preview.motion-active .orders-card-items span { animation: orders-item-added .45s var(--orders-add-at) both; }
+  .orders-card-preview.motion-active .orders-card-items span b { animation: orders-appear .25s var(--orders-add-at) both; }
+  .orders-card-items span:nth-of-type(1) { --orders-add-at: 1.1s; }
+  .orders-card-items span:nth-of-type(2) { --orders-add-at: 2s; }
+  .orders-card-preview.motion-active .orders-card-send { animation: orders-send-ready .55s 2.7s both; }
+  .orders-card-preview.motion-active:not(.motion-visible) * { animation-play-state: paused; }
+  @keyframes orders-count-stage { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes orders-appear { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes orders-item-added { from { background: transparent; } 45% { background: #fff0ed; } to { background: transparent; } }
+  @keyframes orders-send-ready { from { opacity: .55; transform: scale(.98); } 65% { opacity: 1; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
+}
